@@ -151,6 +151,8 @@ body{padding:0 0 130px 104px}
 .ings,.need{grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:12px}.ing{font-size:15.5px}.ing img{max-width:112px}
 .grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px}.photo .big{font-size:25px}.cover .big{font-size:42px}
 #tray{bottom:26px;left:auto;right:36px;margin:0}.cta{bottom:12px;left:auto;right:22px;width:460px}#toast{bottom:112px}.head{padding-top:44px}h2{font-size:32px;margin-top:38px}}
+/* ლეპტოპზე ღილაკი ფოტოზე დგას, რომ ვიდეოს არ დაეფაროს */
+@media(min-width:900px){.shot .txt{padding-bottom:62px}.cta{right:auto;left:var(--cl,140px);width:min(400px,32vw);bottom:24px;padding:0}.cta .btn{margin:0}}
 /* გვერდზე დაწოლილი ტელეფონი */
 @media(max-height:520px) and (max-width:899px) and (orientation:landscape){.hero,.shot{height:86vh}.hero h1{font-size:44px}.shot h1{font-size:42px}.sheet .stick,.stick{position:static}#tray{bottom:calc(66px + var(--safe));height:58px}#tabs{padding-block:3px calc(3px + var(--safe))}.cta{bottom:calc(66px + var(--safe));left:auto;right:max(18px,env(safe-area-inset-right,0px));width:300px;transform:none}#tray{left:auto;right:max(18px,env(safe-area-inset-right,0px));width:320px;margin:0}.cover{--w:210px}.deck{--w:210px}.cover .big{font-size:24px}.stage{align-content:start}.stage .t{font-size:24px}.use,.tim{margin-top:12px}.fin{padding-bottom:20px}.pad,.hero .txt,.shot .txt{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}.hero .txt,.shot .txt{left:0;right:0}}
 @media(max-width:380px){#tabs a{font-size:12px;font-stretch:75%;letter-spacing:-.02em}}

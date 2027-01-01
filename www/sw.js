@@ -1,6 +1,6 @@
 // ინტერნეტის გარეშეც რომ გაიხსნას. ფაილების შეცვლისას ვერსია გაზარდე.
 importScripts('data.js');
-const V = 'rm-5', CORE = ['./', 'app.css', 'data.js', 'credits.js', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'fonts/geo.woff2', 'fonts/lat.woff2', ...INGS.map(i => `ing/${i[0]}.webp`), ...DISHES.map(d => `photo/${d.id}-s.webp`)];
+const V = 'rm-6', CORE = ['./', 'app.css', 'data.js', 'credits.js', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'fonts/geo.woff2', 'fonts/lat.woff2', ...INGS.map(i => `ing/${i[0]}.webp`), ...DISHES.map(d => `photo/${d.id}-s.webp`)];
 addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => skipWaiting())));
 addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => clients.claim())));
 const net = r => fetch(r).then(a => { if (a.ok) { const c = a.clone(); caches.open(V).then(x => x.put(r, c)); } return a; });
