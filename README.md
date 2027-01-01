@@ -11,3 +11,7 @@
 Android APK: `npm install && npm run android` (საჭიროა Android SDK)
 
 შრიფტი: Noto Sans Georgian (OFL).
+
+## საიტი და Google
+
+საიტი: https://saulkaikaci.github.io/ra-movamzado/. `www/data.js`-ის ან `www/credits.js`-ის შეცვლის მერე გაუშვი `node tools/pages.js`: რეცეპტების გვერდებს (`www/kerdzi`) და `www/sitemap.xml`-ს თავიდან შექმნის.
