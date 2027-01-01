@@ -1,1 +1,13 @@
-# ra-movamzado
+# რა მოვამზადო
+
+აირჩიე, რა გაქვს სახლში, და ნახე, რა კერძი გამოგივა: რაოდენობებით, ნაბიჯებითა და YouTube ვიდეოთი.
+
+- `www/`: აპლიკაცია (HTML, CSS, JavaScript, აწყობის გარეშე)
+- `www/data.js`: 48 პროდუქტი და 39 რეცეპტი. ვიდეოს შესაცვლელად შეცვალე `v` (YouTube-ის ID)
+- `www/photo`, `www/ing`: ნამდვილი ფოტოები (Pexels, Wikimedia Commons), ავტორები `www/credits.js`-ში
+- `android/`: Android პროექტი (Capacitor)
+
+გაშვება კომპიუტერზე: `npm start`, მერე http://localhost:8080
+Android APK: `npm install && npm run android` (საჭიროა Android SDK)
+
+შრიფტი: Noto Sans Georgian (OFL).

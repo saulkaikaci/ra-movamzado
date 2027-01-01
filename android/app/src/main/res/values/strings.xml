@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">რა მოვამზადო</string>
+    <string name="title_activity_main">რა მოვამზადო</string>
+    <string name="package_name">ge.ramovamzado.app</string>
+    <string name="custom_url_scheme">ge.ramovamzado.app</string>
+</resources>
