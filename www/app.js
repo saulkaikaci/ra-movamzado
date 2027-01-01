@@ -11,7 +11,10 @@ let have = known('have', ING), favs = known('favs', DISH), buy = load('buy', [])
 buy = (Array.isArray(buy) ? buy : []).filter(b => b && (typeof b.id === 'string' && ING[b.id] || typeof b.n === 'string')).slice(0, 200).map(b => ({ ...(ING[b.id] ? { id: b.id } : { n: b.n.slice(0, 60) }), done: !!b.done }));
 let cat = '', q = '', kind = '', fast = false; const portions = {};
 const embedded = window.self !== window.top || !!self.claude; // claude.ai-ს გვერდზე YouTube-ის ჩასმა აკრძალულია
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+// სუსტ ტელეფონზე (ცოტა მეხსიერება ან ნელი ანიმაცია) მძიმე ეფექტები ითიშება
+const lite = navigator.deviceMemory <= 2 || Date.now() - load('lite', 0) < 6048e5;
+const calm = lite || matchMedia('(prefers-reduced-motion:reduce)').matches;
+if (lite) document.documentElement.classList.add('lite');
 
 const I = p => `<svg viewBox="0 0 24 24" class="ico" aria-hidden="true">${p}</svg>`;
 const IC = { share: '<path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>', pot: '<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6V3M15 6V3M12 6V4"/>', dish: '<path d="M7 3v7a2.500 2.500 0 0 1-5 0V3M4.500 3v18M20 21V3c-4 1-5 6-5 10h5"/>', heart: '<path d="M12 20S3.500 15 3.500 8.800A4.600 4.600 0 0 1 12 6.300a4.600 4.600 0 0 1 8.500 2.500C20.500 15 12 20 12 20z"/>', list: '<path d="M5 8h14l-1.200 12H6.200zM9 8a3 3 0 0 1 6 0"/>', find: '<circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/>', back: '<path d="M15 5l-7 7 7 7"/>', tick: '<path d="M5 12.500l4.500 4.500L19 7.500"/>', go: '<path d="M5 12h14M13 6l6 6-6 6"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', dice: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01" stroke-width="3"/>', clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.500 2M9 2h6"/>' };
@@ -38,12 +41,16 @@ function ingList() {
 }
 let slide = 0, slider;
 function home() {
-  view.innerHTML = `<div class="split"><header class="hero">${HERO.map((h, i) => `<div class="sl ${i === slide ? 'on' : ''}"><img src="${pic(h)}" alt=""></div>`).join('')}<a class="now" href="#dish-${HERO[slide]}"></a><div class="txt"><h1><span><i>რა</i></span> <span><i>მოვამზადო?</i></span></h1><p>აირჩიე, რა გაქვს სახლში, და ნახე, რა გამოვა</p></div></header>
+  view.innerHTML = `<div class="split"><header class="hero">${HERO.map((h, i) => `<div class="sl ${i === slide ? 'on' : ''}"><img ${i === slide ? `src="${pic(h)}"` : ''} alt=""></div>`).join('')}<a class="now" href="#dish-${HERO[slide]}"></a><div class="txt"><h1><span><i>რა</i></span> <span><i>მოვამზადო?</i></span></h1><p>აირჩიე, რა გაქვს სახლში, და ნახე, რა გამოვა</p></div></header>
   <div class="sheet"><div class="pad"><div class="stick"><label class="search">${I(IC.find)}<input id="q" type="search" placeholder="მოძებნე პროდუქტი" aria-label="მოძებნე პროდუქტი" autocomplete="off" value="${esc(q)}"></label>
   <div class="chips">${[['', 'ყველა'], ...CATS].map(c => `<button data-cat="${c[0]}" aria-pressed="${c[0] === cat}">${c[1]}</button>`).join('')}</div></div><div id="list"></div>
   <p class="note">მარილი, პილპილი, შაქარი, ზეთი, ძმარი, სოდა და სანელებლები ისედაც ნაგულისხმევია.<br>${embedded || window.Capacitor ? '' : '<a href="kerdzi/">ყველა რეცეპტი</a> · '}<a href="#avtorebi">ფოტოების ავტორები</a></p></div></div></div>`;
   ingList(); label(); clearInterval(slider);
-  slider = setInterval(() => { const s = $$('.hero .sl'); if (!s.length) return clearInterval(slider); s.forEach(x => x.classList.remove('was')); s[slide].classList.replace('on', 'was'); slide = (slide + 1) % HERO.length; s[slide].classList.add('on'); label(); }, 5200);
+  slider = setInterval(() => { const s = $$('.hero .sl'); if (!s.length) return clearInterval(slider); const n = (slide + 1) % HERO.length, im = $('img', s[n]);
+    // მეხსიერებაში ერთდროულად მხოლოდ ორი დიდი ფოტოა
+    s.forEach((x, i) => { x.classList.remove('was'); if (i !== slide && i !== n) $('img', x).removeAttribute('src'); });
+    const go = () => { if (!im.isConnected || slide === n) return; s[slide].classList.replace('on', 'was'); slide = n; s[n].classList.add('on'); label(); };
+    if (!im.getAttribute('src')) im.src = pic(HERO[n]); im.decode().then(go, () => {}); }, 5200);
 }
 const label = () => { const n = $('.now'), d = DISH[HERO[slide]]; n.href = '#dish-' + d.id; n.innerHTML = `${d.n}${I('<path d="M9 6l6 6-6 6"/>')}`; };
 const favBtn = id => `<button class="fav" data-fav="${id}" aria-pressed="${favs.includes(id)}" aria-label="შენახვა">${I(IC.heart)}</button>`;
@@ -193,8 +200,12 @@ document.addEventListener('keydown', e => { if (!ck) return; if (e.key === 'Arro
 document.addEventListener('input', e => { if (e.target.id === 'q') { q = e.target.value; ingList(); } });
 document.addEventListener('submit', e => { e.preventDefault(); const n = $('#new').value.trim(); if (!n) return; const k = INGS.find(i => i[1] === n.toLowerCase()); if (!(k && buy.some(b => b.id === k[0] && !b.done))) buy.push(k ? { id: k[0] } : { n }); save('buy', buy); redraw(); $('#new').focus(); });
 
-if (!calm && !route()) { const s = document.createElement('div'); s.className = 'intro'; s.innerHTML = `${['salad', 'khinkali', HERO[0] === 'khinkali' ? 'shakshuka' : HERO[0]].map((x, i) => `<img src="${pic(x)}" alt="" style="--i:${i}">`).join('')}<b class="big"><span><i>რა</i></span><span><i>მოვამზადო?</i></span></b>`; document.body.append(s); setTimeout(() => s.remove(), 2500); }
-render();
+function intro() { const s = document.createElement('div'); s.className = 'intro'; s.innerHTML = `${['salad', 'khinkali', HERO[0] === 'khinkali' ? 'shakshuka' : HERO[0]].map((x, i) => `<img src="${pic(x)}" alt="" style="--i:${i}">`).join('')}<b class="big"><span><i>რა</i></span><span><i>მოვამზადო?</i></span></b>`; document.body.append(s); setTimeout(() => s.remove(), 2500);
+  let n = 0, hid = document.hidden; const t0 = performance.now(), tick = t => { n++; hid = hid || document.hidden; if (t - t0 < 2300) return requestAnimationFrame(tick); if (!hid && n < 46) { save('lite', Date.now()); document.documentElement.classList.add('lite'); } }; requestAnimationFrame(tick);
+}
+// ჯერ გვერდი, მერე ანიმაცია. თუ რამე გაფუჭდა, ცარიელი ეკრანის ნაცვლად რეცეპტების ბმული ჩანს
+try { const first = !route(); render(); if (first && !calm) intro(); }
+catch (e) { $('.intro')?.remove(); view.innerHTML = `<div class="none" style="padding:80px 24px"><b class="big">ვერ ჩაიტვირთა</b><p>განაახლე გვერდი ან ნახე <a href="kerdzi/" style="text-decoration:underline">ყველა რეცეპტი</a>.</p><p style="margin-top:20px;font-size:13px">${esc(e && e.message)}</p></div>`; }
 const App = self.Capacitor?.Plugins?.App; // Android-ის „უკან“ ღილაკი
 App?.addListener('backButton', ({ canGoBack }) => canGoBack ? history.back() : App.exitApp());
 if ('serviceWorker' in navigator && !embedded && location.protocol.startsWith('http') && !self.Capacitor) navigator.serviceWorker.register('sw.js').catch(() => {});

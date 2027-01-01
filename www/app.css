@@ -42,7 +42,7 @@ h2{font-size:27px;margin:30px 0 14px}h2 small{font-size:18px;color:var(--mute);m
 
 /* პროდუქტები */
 .ings{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
-.ing{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 13px;border-radius:22px;background:var(--soft);font-weight:600;font-size:14.5px;line-height:1.2;text-align:center;transition:background .3s,box-shadow .3s;animation:pop .5s var(--out) both;animation-delay:calc(min(var(--i),14)*28ms)}
+.ing{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 13px;border-radius:22px;background:var(--soft);font-weight:600;font-size:14.5px;line-height:1.2;text-align:center;transition:background .3s,box-shadow .3s;animation:pop .5s var(--out) backwards;animation-delay:calc(min(var(--i),14)*28ms)}
 @keyframes pop{from{opacity:0;transform:translateY(26px) scale(.9)}}
 .ing img{width:82%;max-width:96px;aspect-ratio:1;object-fit:contain;transition:transform .7s var(--spring);filter:drop-shadow(0 7px 6px #0003)}
 @media(hover:hover){.ing:hover img{transform:translateY(-6px) scale(1.06)}}
@@ -80,7 +80,7 @@ h2{font-size:27px;margin:30px 0 14px}h2 small{font-size:18px;color:var(--mute);m
 .met{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;font-weight:600;margin-top:6px}
 .have{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#12793f;border-radius:12px;padding:5px 12px 5px 9px;font-weight:700;font-size:14px;margin-bottom:10px}.have .ico{width:16px;stroke-width:3.5;height:16px}.have.no{color:#c92a10}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:12px}
-.photo{position:relative;display:block;aspect-ratio:4/5;border-radius:24px;overflow:hidden;color:#fff;background:#26282c;animation:pop .6s var(--out) both;animation-delay:calc(min(var(--i),8)*45ms)}
+.photo{position:relative;display:block;aspect-ratio:4/5;border-radius:24px;overflow:hidden;color:#fff;background:#26282c;animation:pop .6s var(--out) backwards;animation-delay:calc(min(var(--i),8)*45ms)}
 .photo>img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--out)}
 @media(hover:hover){.photo:hover>img{transform:scale(1.08)}}.photo:active{transform:scale(.97)}
 .photo .in{position:absolute;z-index:1;inset:auto 14px 13px}.photo .big{font-size:21px;display:block;line-height:1.12}.photo .met{font-size:14px;margin-top:3px}
@@ -152,6 +152,8 @@ body{padding:0 0 130px 104px}
 .ings,.need{grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:12px}.ing{font-size:15.5px}.ing img{max-width:112px}
 .grid{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px}.photo .big{font-size:25px}.cover .big{font-size:42px}
 #tray{bottom:26px;left:auto;right:36px;margin:0}.cta{bottom:12px;left:auto;right:22px;width:460px}#toast{bottom:112px}.head{padding-top:44px}h2{font-size:32px;margin-top:38px}}
+/* სუსტი ტელეფონი */
+.lite .hero .sl img,.lite .ing,.lite .ing img,.lite .photo,.lite .cover,.lite .cook .bgp{animation:none!important}.lite .ing img,.lite .need img{filter:none}.lite .shot img.ph{will-change:auto}
 /* ლეპტოპზე ღილაკი ფოტოზე დგას, რომ ვიდეოს არ დაეფაროს */
 @media(min-width:900px){.shot .txt{padding-bottom:62px}.cta{right:auto;left:var(--cl,140px);width:min(400px,32vw);bottom:24px;padding:0}.cta .btn{margin:0}}
 /* გვერდზე დაწოლილი ტელეფონი */

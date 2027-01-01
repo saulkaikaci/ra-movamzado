@@ -11,7 +11,7 @@ const head = (title, desc, url, img, up, extra = '') => `<!DOCTYPE html>
 <html lang="ka">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
